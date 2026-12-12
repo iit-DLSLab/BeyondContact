@@ -1,0 +1,84 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+
+// Placeholder nozzle diameter: d0 = 0.05 m
+// Domain: 50*d0 axial, 15*d0 radial, 5deg wedge
+// Wedge half-angle: 2.5deg
+// sin(2.5deg) = 0.043619
+// cos(2.5deg) = 0.999048
+// r_max = 15*d0 → in scaled coords: 15
+// y = r * cos(2.5deg), z = r * sin(2.5deg)
+// y_top = 15 * 0.999048 = 14.9857
+// z_top = 15 * 0.043619 = 0.65429
+
+scale 0.0317;
+
+vertices
+(
+    // back face (z < 0)
+    (  0  0        0        )  // 0  inlet  axis
+    ( 50  0        0        )  // 1  outlet axis
+    ( 50  14.9857 -0.65429  )  // 2  outlet top back
+    (  0  14.9857 -0.65429  )  // 3  inlet  top back
+
+    // front face (z > 0)
+    (  0  0        0        )  // 4  inlet  axis
+    ( 50  0        0        )  // 5  outlet axis
+    ( 50  14.9857  0.65429  )  // 6  outlet top front
+    (  0  14.9857  0.65429  )  // 7  inlet  top front
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7)
+    (
+        200   // axial cells
+        60    // radial cells
+        1     // wedge thickness
+    )
+    simpleGrading
+    (
+        4     // axial grading: cells grow toward outlet
+        4     // radial grading: cells grow toward farfield
+        1     // wedge: uniform
+    )
+);
+
+boundary
+(
+    inlet
+    {
+        type patch;
+        faces ( (0 4 7 3) );
+    }
+    outlet
+    {
+        type patch;
+        faces ( (1 2 6 5) );
+    }
+    farfield
+    {
+        type patch;
+        faces ( (3 7 6 2) );
+    }
+    axis
+    {
+        type empty;
+        faces ( (0 1 5 4) );
+    }
+    front
+    {
+        type wedge;
+        faces ( (4 5 6 7) );
+    }
+    back
+    {
+        type wedge;
+        faces ( (0 3 2 1) );
+    }
+);

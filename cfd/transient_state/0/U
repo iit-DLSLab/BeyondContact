@@ -1,0 +1,72 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    inlet
+    {
+        type            codedFixedValue;
+        value           uniform (0 0 0);
+        name            jetInlet;
+
+        code
+        #{
+            const scalar U0  = 50;
+            const scalar r0  = 0.020000;
+            const scalar t   = this->db().time().value();
+
+            const vectorField& Cf = patch().Cf();
+            vectorField& U = *this;
+
+            forAll(Cf, i)
+            {
+                scalar r = mag(Cf[i].y());
+
+                if (t >= 0.0 && r <= r0)
+                {
+                    U[i] = vector(U0, 0.0, 0.0);
+                }
+                else
+                {
+                    U[i] = vector(0.0, 0.0, 0.0);
+                }
+            }
+        #};
+    }
+
+    outlet
+    {
+        type        zeroGradient;
+    }
+
+    farfield
+    {
+        type        inletOutlet;
+        inletValue  uniform (0 0 0);
+        value       uniform (0 0 0);
+    }
+
+    axis
+    {
+        type        empty;
+    }
+
+    front
+    {
+        type        wedge;
+    }
+
+    back
+    {
+        type        wedge;
+    }
+}

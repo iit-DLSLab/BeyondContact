@@ -1,0 +1,22 @@
+name: beyond-contact
+
+channels:
+  - conda-forge
+
+dependencies:
+  # Pinning Python improves reproducibility without over-constraining
+  # numerical-library versions.
+  - python=3.12
+
+  # Scientific Python stack
+  - numpy
+  - scipy
+  - matplotlib
+
+  # OpenFOAM post-processing tools
+  - fluidfoam=0.2.9
+
+  # Useful development tools
+  - ipython
+  - jupyterlab
+  - pip

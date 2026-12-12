@@ -1,0 +1,42 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+
+dimensions      [0 2 -2 0 0 0 0];   // m^2/s^2
+
+internalField   uniform 9.3750; // k = 1.5 * (U0 * I)^2 with I = 5%
+
+boundaryField
+{
+    inlet
+    {
+        type        fixedValue;
+        value       uniform 9.3750;
+    }
+    outlet
+    {
+        type        zeroGradient;
+    }
+    farfield
+    {
+        type        inletOutlet;
+        inletValue  uniform 9.3750;  // if air enters from farfield, assign same k
+        value       uniform 9.3750;
+    }
+    axis
+    {
+        type        empty;
+    }
+    front
+    {
+        type        wedge;
+    }
+    back
+    {
+        type        wedge;
+    }
+}

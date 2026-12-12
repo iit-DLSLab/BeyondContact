@@ -1,0 +1,42 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      epsilon;
+}
+
+dimensions      [0 2 -3 0 0 0 0];   // m^2/s^3
+
+internalField   uniform 482.4708; // epsilon = C_mu^(0.75) * k^(1.5) / l with the turbulence length scale l = 0.07 * d0
+
+boundaryField
+{
+    inlet
+    {
+        type        fixedValue;
+        value       uniform 482.4708;
+    }
+    outlet
+    {
+        type        zeroGradient;
+    }
+    farfield
+    {
+        type        inletOutlet;
+        inletValue  uniform 482.4708;
+        value       uniform 482.4708;
+    }
+    axis
+    {
+        type        empty;
+    }
+    front
+    {
+        type        wedge;
+    }
+    back
+    {
+        type        wedge;
+    }
+}

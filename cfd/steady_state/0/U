@@ -1,0 +1,76 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    inlet
+    {
+        type            codedFixedValue;
+        value           uniform (0 0 0);
+        name            jetInlet;
+
+        code
+        #{
+            // Nozzle parameters
+            const scalar U0    = 30.5;    // nozzle exit velocity [m/s]
+            const scalar r0    = 0.015850;   // nozzle radius = d0/2 = 0.05/2 [m]
+
+            // Get face centre coordinates for this patch
+            const vectorField& Cf = patch().Cf();
+
+            // Build the velocity field
+            vectorField& U = *this;
+
+            forAll(Cf, i)
+            {
+                // Radial distance from jet axis (axis is along x, at y=0)
+                scalar r = mag(Cf[i].y());
+
+                if (r <= r0)
+                {
+                    U[i] = vector(U0, 0.0, 0.0);
+                }
+                else
+                {
+                    U[i] = vector(0.0, 0.0, 0.0);
+                }
+            }
+        #};
+    }
+
+    outlet
+    {
+        type        zeroGradient;
+    }
+
+    farfield
+    {
+        type        inletOutlet;
+        inletValue  uniform (0 0 0);
+        value       uniform (0 0 0);
+    }
+
+    axis
+    {
+        type        empty;
+    }
+
+    front
+    {
+        type        wedge;
+    }
+
+    back
+    {
+        type        wedge;
+    }
+}

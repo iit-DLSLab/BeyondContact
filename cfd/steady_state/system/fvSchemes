@@ -1,0 +1,41 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSchemes;
+}
+
+ddtSchemes
+{
+    default     steadyState; // steady RANS
+}
+
+gradSchemes
+{
+    default     Gauss linear;   // second-order gradient
+}
+
+divSchemes
+{
+    default             none;   // force explicit assignment for each term
+    div(phi,U)          Gauss linearUpwind grad(U);  // second-order upwind for momentum
+    div(phi,k)          Gauss upwind;                // first-order upwind for k
+    div(phi,epsilon)    Gauss upwind;                // first-order upwind for epsilon
+    div((nuEff*dev2(T(grad(U))))) Gauss linear;       // viscous stress term
+}
+
+laplacianSchemes
+{
+    default     Gauss linear corrected;  // second-order, non-orthogonality corrected
+}
+
+interpolationSchemes
+{
+    default     linear;
+}
+
+snGradSchemes
+{
+    default     corrected;
+}

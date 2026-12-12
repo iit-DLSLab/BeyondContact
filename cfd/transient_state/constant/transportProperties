@@ -1,0 +1,12 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      transportProperties;
+}
+
+transportModel  Newtonian;
+viscosityModel  constant;
+
+nu              1.516e-05;   // nu=mu/rho at 20°C [m^2/s]
